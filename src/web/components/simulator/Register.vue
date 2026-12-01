@@ -35,6 +35,10 @@ import {
   setRegisterGlow,
   clearRegisterGlow,
 } from "@/core/register/registerGlowState.mjs";
+import { architecture } from "@/core/core.mjs";
+import { userMode32 } from "@/core/executor/sailSimRV/wasm/riscv_sim_RV32.js";
+import { userMode32vd } from "@/core/executor/sailSimRV/wasm/riscv_sim_RV32vd.js";
+import { userMode64 } from "@/core/executor/sailSimRV/wasm/riscv_sim_RV64.js";
 
 export default defineComponent({
   props: {
@@ -112,9 +116,13 @@ export default defineComponent({
     refresh() {
       // toggle to trigger computed property recalculation
       this.render = !this.render;
-      // make it glow (persisted in global store)
-      this.glow = true;
-      setRegisterGlow(this.indexComp, this.indexElem);
+      if (architecture.config.name.includes("SRV") && (!userMode32 && !userMode32vd && !userMode64))
+        return;
+      else {
+        // make it glow (persisted in global store)
+        this.glow = true;
+        setRegisterGlow(this.indexComp, this.indexElem);
+      }
     },
 
     clearGlow() {

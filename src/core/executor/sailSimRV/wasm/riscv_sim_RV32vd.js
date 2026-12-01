@@ -670,7 +670,13 @@ var Module = (() => {
           // inside_function = true;
         }
         if (instructions[current_ins].loaded.includes("jal") && !instructions[current_ins].loaded.includes("jalr")){
-          var next_add = instructions[current_ins].loaded.split("\t");
+          var next_add = instructions[current_ins].loaded.match(/\b[0-9a-fA-F]+\b/)[0]; //.split("\t");
+          next_add_to_jump = instructions.findIndex(insn => insn.Address === ("0x"+next_add.toLowerCase()));
+          prev_add_to_jump = current_ins;
+
+
+
+
 
         }
         if (instructions[current_ins].loaded.includes("ret") && !instructions[current_ins].loaded.includes("mret")){
